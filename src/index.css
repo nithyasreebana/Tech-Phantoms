@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;900&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════
+   GOVERNMENT PORTAL DESIGN SYSTEM
+   Official Theme: National Public Health Surveillance
+   Colors: Deep Gov Blue (#0B3D91), Saffron (#FF9933), Gov Green (#138808)
+   Typography: Roboto / Noto Sans
+   ═══════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --gov-blue: #0b3d91;
+    --gov-blue-dark: #082d6b;
+    --gov-blue-light: #1c52b5;
+    --gov-blue-50: #f2f6fc;
+    --gov-blue-100: #e5edf9;
+    --gov-blue-200: #c6d9f1;
+    --gov-blue-900: #051b41;
+
+    --gov-saffron: #ff9933;
+    --gov-saffron-dark: #e67e22;
+    --gov-saffron-light: #ffb366;
+
+    --gov-green: #138808;
+    --gov-green-dark: #0e6306;
+    --gov-green-50: #f0f9f0;
+
+    --gov-red: #c62828;
+    --gov-red-dark: #a51d1d;
+    --gov-red-50: #feecec;
+
+    --gov-gray-50: #f8fafc;
+    --gov-gray-100: #f1f5f9;
+    --gov-gray-200: #e2e8f0;
+    --gov-gray-300: #cbd5e1;
+    --gov-gray-600: #475569;
+    --gov-gray-700: #334155;
+    --gov-gray-800: #1e293b;
+    --gov-gray-900: #0f172a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Roboto', 'Noto Sans', sans-serif;
+    color: var(--gov-gray-900);
+    background-color: var(--gov-blue-50);
+    line-height: 1.5;
+  }
+
+  /* ── Typography Hierarchy ── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Roboto', sans-serif;
+    color: var(--gov-gray-900);
+    line-height: 1.25;
+  }
+
+  h1 {
+    @apply text-3xl font-black uppercase tracking-tight mb-6;
+  }
+
+  h2 {
+    @apply text-2xl font-bold tracking-tight mb-4;
+  }
+
+  h3 {
+    @apply text-lg font-bold mb-3;
+  }
+
+  /* ── Global input focus ring ── */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--gov-blue) !important;
+    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.15) !important;
+  }
+
+  /* ── Clean table defaults ── */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+    color: var(--gov-blue);
+    background-color: var(--gov-blue-100);
+    border-bottom: 2px solid var(--gov-blue-200);
+    padding: 0.75rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--gov-gray-200);
+    font-size: 0.875rem;
+  }
+
+  tbody tr:hover {
+    background-color: var(--gov-blue-50);
+  }
+
+  /* ── Custom scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gov-blue-200);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gov-blue-300);
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL SHAPE & COLOR OVERRIDES
+   ═══════════════════════════════════════════════════ */
+
+/* Professional Rectangular Aesthetic */
+.rounded-2xl,
+.rounded-3xl,
+.rounded-4xl {
+  border-radius: 4px !important;
+}
+
+.rounded-xl {
+  border-radius: 4px !important;
+}
+
+.rounded-lg {
+  border-radius: 4px !important;
+}
+
+.rounded-md {
+  border-radius: 4px !important;
+}
+
+/* Pill badges and special buttons keep their shape */
+.rounded-full {
+  border-radius: 9999px !important;
+}
+
+/* Remap legacy color utilities → gov-blue */
+.text-navy,
+.text-teal-600,
+.text-blue-600 {
+  color: var(--gov-blue) !important;
+}
+
+.text-teal-700,
+.text-blue-700 {
+  color: var(--gov-blue-dark) !important;
+}
+
+.bg-navy,
+.bg-teal-600,
+.bg-blue-600 {
+  background-color: var(--gov-blue) !important;
+}
+
+.bg-teal-50,
+.bg-blue-50 {
+  background-color: var(--gov-blue-50) !important;
+}
+
+.from-navy,
+.from-blue-600 {
+  --tw-gradient-from: var(--gov-blue) !important;
+}
+
+.to-blue-900 {
+  --tw-gradient-to: var(--gov-blue-dark) !important;
+}
+
+/* Success/Error overrides */
+.text-teal-500,
+.text-green-600 {
+  color: var(--gov-green) !important;
+}
+
+.bg-teal-500,
+.bg-green-600 {
+  background-color: var(--gov-green) !important;
+}
+
+.text-red-600 {
+  color: var(--gov-red) !important;
+}
+
+.bg-red-600 {
+  background-color: var(--gov-red) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   GOVERNMENT COMPONENT CLASSES
+   ═══════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* ── Cards ── */
+  .gov-card {
+    @apply bg-white border border-gov-gray-200 shadow-sm relative overflow-hidden;
+    border-radius: 4px;
+  }
+
+  .gov-card-header {
+    @apply px-4 py-3 bg-gov-gray-50 border-b border-gov-gray-200 flex items-center justify-between;
+  }
+
+  /* ── Header ── */
+  .gov-header {
+    background-color: var(--gov-blue);
+    @apply text-white shadow-md z-50;
+  }
+
+  /* ── Buttons ── */
+  .gov-btn {
+    @apply px-4 py-2 bg-[var(--gov-blue)] text-white font-bold text-xs uppercase tracking-wider transition-all border-b-2 border-black/20;
+    border-radius: 2px;
+  }
+
+  .gov-btn:hover {
+    @apply bg-[var(--gov-blue-light)] -translate-y-px shadow-md;
+  }
+
+  .gov-btn:active {
+    @apply translate-y-px shadow-none border-b-0;
+  }
+
+  .gov-btn-saffron {
+    @apply px-4 py-2 bg-[var(--gov-saffron)] text-gov-blue-900 font-bold text-xs uppercase tracking-wider transition-all border-b-2 border-black/10;
+    border-radius: 2px;
+  }
+
+  .gov-btn-saffron:hover {
+    @apply bg-[var(--gov-saffron-light)] -translate-y-px shadow-md;
+  }
+
+  /* ── Form Inputs ── */
+  .gov-input {
+    @apply w-full px-3 py-2 bg-white border border-gov-gray-300 text-sm focus:border-gov-blue focus:ring-2 focus:ring-gov-blue/10 transition-all outline-none;
+    border-radius: 2px;
+  }
+
+  .gov-label {
+    @apply block text-[10px] font-black text-gov-gray-600 uppercase tracking-widest mb-1.5;
+  }
+
+  /* ── Alerts ── */
+  .gov-alert {
+    @apply p-4 border-l-4 flex items-start gap-3;
+    border-radius: 2px;
+  }
+
+  .gov-alert-danger {
+    @apply bg-red-50 border-gov-red text-red-900;
+  }
+
+  .gov-alert-warning {
+    @apply bg-amber-50 border-amber-500 text-amber-900;
+  }
+
+  .gov-alert-success {
+    @apply bg-green-50 border-gov-green text-green-900;
+  }
+
+  /* ── Table Container ── */
+  .gov-table-container {
+    @apply overflow-x-auto border border-gov-gray-200;
+    border-radius: 4px;
+  }
+
+  /* ── Badges ── */
+  .gov-badge {
+    @apply px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border;
+    border-radius: 2px;
+  }
+}
+
+/* ── Badges ── */
+.gov-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-md border;
+}
+
+.gov-badge-blue {
+  @apply bg-blue-50 text-gov-blue border-blue-200;
+}
+
+.gov-badge-green {
+  @apply bg-green-50 text-green-700 border-green-200;
+}
+
+.gov-badge-red {
+  @apply bg-red-50 text-red-700 border-red-200;
+}
+
+.gov-badge-amber {
+  @apply bg-amber-50 text-amber-700 border-amber-200;
+}
+
+.gov-badge-gray {
+  @apply bg-gray-100 text-gray-600 border-gray-200;
+}
+
+.gov-badge-warning {
+  @apply bg-yellow-50 text-yellow-800 border-yellow-300;
+}
+
+/* ── Layout Elements ── */
+.gov-footer {
+  @apply bg-gov-blue-dark text-white py-4 px-6 text-center text-xs border-t-4 border-gov-gold;
+}
+
+.gov-section-title {
+  @apply text-lg font-bold text-gray-800 border-b-2 border-gov-blue-200 pb-2 mb-4;
+}
+
+.gov-page-title {
+  @apply text-xl font-bold text-gray-900;
+}
+
+.gov-page-subtitle {
+  @apply text-sm text-gray-500 mt-0.5;
+}
+
+/* ── Navigation ── */
+.gov-nav-item {
+  @apply w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gov-blue-50 hover:text-gov-blue border-l-3 border-transparent transition-all duration-150;
+}
+
+.gov-nav-item-active {
+  @apply bg-gov-blue-50 text-gov-blue border-l-3 border-gov-blue font-semibold;
+}
+
+/* ── Stat/Metric Cards ── */
+.gov-stat-card {
+  @apply bg-white rounded-lg border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-gray-300 transition-all;
+}
+
+.gov-stat-value {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.gov-stat-label {
+  @apply text-xs font-semibold text-gray-500 uppercase tracking-wide mt-1;
+}
+
+.gov-stat-icon {
+  @apply w-10 h-10 rounded-lg flex items-center justify-center text-white text-lg shadow-sm;
+}
+
+/* ── Quick Action Panel ── */
+.gov-action-panel {
+  @apply bg-gov-blue rounded-lg p-6 text-white;
+}
+
+/* ── Divider ── */
+.gov-divider {
+  @apply border-t border-gray-200 my-6;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════ */
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.5s ease-out forwards;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0eaff 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Border-left-3 utility */
+  .border-l-3 {
+    border-left-width: 3px;
+  }
+
+  /* Custom scrollbar utility */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c0d8ff;
+    border-radius: 2px;
+  }
+
+  /* Leaflet map container */
+  .leaflet-container {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    background: #f0f6ff;
+    font-family: 'Roboto', 'Open Sans', sans-serif !important;
+  }
+
+  /* Leaflet zoom controls — brand blue */
+  .leaflet-control-zoom a {
+    background-color: #004aad !important;
+    color: #ffffff !important;
+    border-color: #003585 !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+  }
+
+  .leaflet-control-zoom a:hover {
+    background-color: #003585 !important;
+    color: #ffffff !important;
+  }
+
+  .leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 74, 173, 0.25) !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+
+  /* Leaflet popups — gov-card style */
+  .leaflet-popup-content-wrapper {
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(0, 74, 173, 0.15) !important;
+    border: 1px solid #c0d8ff !important;
+    font-family: 'Roboto', 'Open Sans', sans-serif !important;
+  }
+
+  .leaflet-popup-tip {
+    background: white !important;
+  }
+
+  /* Map block/district labels */
+  .district-label,
+  .district-label-tooltip {
+    background: white !important;
+    border: 1px solid #c0d8ff !important;
+    border-radius: 6px !important;
+    padding: 3px 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 74, 173, 0.12) !important;
+    color: #003585 !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    font-family: 'Roboto', 'Open Sans', sans-serif !important;
+  }
+}
